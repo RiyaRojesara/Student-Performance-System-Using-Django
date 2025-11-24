@@ -1,0 +1,26 @@
+{% extends "students/base.html" %}
+
+{% block title %}Home | Student System{% endblock %}
+
+{% block content %}
+<h2>Welcome to Student System (Homepage)</h2>
+<h2>Student List</h2>
+<!--<ul>
+  {% for student in student_list %}
+    <li>
+      <strong>{{ student.name }}</strong> — Roll: {{ student.roll_no }} — Marks: {{ student.marks }}
+      <br>
+      {% if student.photo %}
+        <img src="{{ student.photo.url }}" alt="{{ student.name }}" style="max-width:150px; max-height:150px;">
+      {% else %}
+        <em>No photo</em>
+      {% endif %}
+    </li>
+  {% empty %}
+    <li>No students yet.</li>
+  {% endfor %}
+</ul>
+-->
+<p>This is the homepage of the project.</p>
+{% endblock %}
+

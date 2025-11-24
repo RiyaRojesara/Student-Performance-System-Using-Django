@@ -1,0 +1,38 @@
+{% extends 'students/base.html' %}
+{% load static %}
+
+{% block content %}
+<h2>All Students</h2>
+
+<table border="1" cellspacing="0" cellpadding="10">
+    <tr>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Email</th>
+        <th>Marks</th>
+        <th>Photo</th>
+    </tr>
+
+    {% for s in students %}
+    <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.roll_no }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.marks }}</td>
+        <td>
+            {% if s.photo %}
+                <img src="{{ s.photo.url }}" height="120">
+            {% else %}
+                <img src="{% static 'students/default.png' %}" height="120">
+            {% endif %}
+        </td>
+        <td>
+            <a href="{% url 'students:edit' s.id %}">Edit</a> |
+            <a href="{% url 'students:delete' s.id %}">Delete</a>
+        </td>
+
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

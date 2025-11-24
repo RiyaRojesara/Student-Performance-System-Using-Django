@@ -1,0 +1,43 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+<h2>Dashboard</h2>
+
+<!-- Summary Cards -->
+<div style="display:flex; gap:20px; margin-bottom:20px;">
+
+    <div style="padding:20px; background:#eef; width:200px;">
+        <h3>Total Students</h3>
+        <p>{{ total }}</p>
+    </div>
+
+    <div style="padding:20px; background:#efe; width:200px;">
+        <h3>Average Marks</h3>
+        <p>{{ avg|floatformat:2 }}</p>
+    </div>
+
+</div>
+
+<hr>
+
+<!-- Top 3 Students -->
+<h3>Top 3 Students</h3>
+<ul>
+    {% for s in top_students %}
+        <li>{{ s.name }} — {{ s.marks }}</li>
+    {% endfor %}
+</ul>
+
+<hr>
+
+<!-- Low Scorers -->
+<h3>Low Scorers (Marks < 35)</h3>
+<ul>
+    {% for s in low_scorers %}
+        <li>{{ s.name }} — {{ s.marks }}</li>
+    {% empty %}
+        <li>No low scorers</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

@@ -1,0 +1,25 @@
+<h1>{{ title }}</h1>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Marks</th>
+        <th>Photo</th>
+    </tr>
+
+    {% for s in students %}
+    <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.roll_no }}</td>
+        <td>{{ s.marks }}</td>
+        <td>
+            {% if s.photo %}
+                <img src="{{ s.photo.url }}" width="80">
+            {% else %}
+                No Photo
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>

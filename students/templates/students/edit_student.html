@@ -1,0 +1,24 @@
+{% extends 'students/base.html' %}
+{% load static %}
+
+{% block content %}
+<h2>Edit Student</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {% for field in form %}
+        <p>
+            <b>{{ field.label }}</b><br>
+            {{ field }}
+
+            <span style="color:red;">
+                {{ field.errors }}
+            </span>
+        </p>
+    {% endfor %}
+
+    <button type="submit">Update</button>
+</form>
+
+{% endblock %}

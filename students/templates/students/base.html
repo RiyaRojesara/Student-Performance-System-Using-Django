@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Student System{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="main-nav">
+        <ul>
+            <li>
+                <img src="{% static 'students/logo.png' %}" alt="Logo" height="40">
+            </li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/students/">Students</a></li>
+            <li><a href="/summary/">Summary</a></li>
+            <li><a href="/contact/">Contact</a></li>
+        </ul>
+    </nav>
+
+    <h1>Student System</h1>
+    <hr>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>

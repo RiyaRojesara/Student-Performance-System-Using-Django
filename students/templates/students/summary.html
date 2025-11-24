@@ -1,0 +1,20 @@
+
+{% extends 'students/base.html' %}
+{% load static %}
+
+{% block content %}
+<h1>Student Summary</h1>
+
+<ul>
+    <li><strong>Total Students:</strong> {{ data.total }}</li>
+    <li><strong>Highest Marks:</strong> {{ data.highest }}</li>
+    <li><strong>Lowest Marks:</strong> {{ data.lowest }}</li>
+    <li><strong>Average Marks:</strong> {{ data.average }}</li>
+</ul>
+
+{% endblock %}
+
+
+
+
+
