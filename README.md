@@ -33,7 +33,7 @@ Built using Django Fundamentals — Models, Views, Templates, Forms, Static/Medi
 
 ### 1️⃣ Clone the repository
 ```bash
-git clone https://github.com/YOUR-USERNAME/student-performance-system.git
+git clone https://github.com/RiyaRojesara/student-performance-system.git
 cd student-performance-system
 ```
 ### 2️⃣ Create virtual environment
